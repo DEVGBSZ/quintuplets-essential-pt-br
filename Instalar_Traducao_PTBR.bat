@@ -6,7 +6,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$here = '%~dp0'.TrimEnd('\');" ^
   "$src = Join-Path $here 'windata';" ^
   "if (-not (Test-Path $src)) { Write-Host 'ERRO: Pasta windata nao encontrada junto ao instalador!' -ForegroundColor Red; pause; exit 1 };" ^
-  "$candidates = @($here, (Split-Path $here -Parent));" ^
+  "$candidates = @($here, (Split-Path $here -Parent), 'C:\Program Files (x86)\Steam\steamapps\common\goto02');" ^
   "$dl = Join-Path $env:USERPROFILE 'Downloads';" ^
   "if (Test-Path $dl) { Get-ChildItem -Path $dl -Directory -Filter '*Quintessential*' -ErrorAction SilentlyContinue | ForEach-Object { $candidates += $_.FullName; $candidates += (Join-Path $_.FullName 'The.Quintessential.Quintuplets.Five.Memories.Spent.With.You') } };" ^
   "$steamPath = (Get-ItemProperty -Path 'HKCU:\Software\Valve\Steam' -ErrorAction SilentlyContinue).SteamPath;" ^
@@ -14,7 +14,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "  $libs = @($steamPath);" ^
   "  $vdf = Join-Path $steamPath 'steamapps\libraryfolders.vdf';" ^
   "  if (Test-Path $vdf) {" ^
-  "    Select-String -Path $vdf -Pattern '\"path\"\s+\"([^\"]+)\"' -AllMatches | ForEach-Object { $_.Matches | ForEach-Object { $libs += ($_.Groups[1].Value -replace '\\\\','\') } };" ^
+  "    Select-String -Path $vdf -Pattern '\x22path\x22\s+\x22([^\x22]+)\x22' -AllMatches | ForEach-Object { $_.Matches | ForEach-Object { $libs += ($_.Groups[1].Value -replace '\\\\','\') } };" ^
   "  };" ^
   "  foreach ($lib in ($libs | Select-Object -Unique)) {" ^
   "    $candidates += (Join-Path $lib 'steamapps\common\goto02');" ^
