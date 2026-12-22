@@ -1,0 +1,35 @@
+====================================================================
+ TRADUÇÃO PT-BR — The Quintessential Quintuplets:
+ Five Memories Spent With You
+====================================================================
+
+COMPATIBILIDADE:
+- Funciona na versão oficial da Steam e na versão SteamRIP (Tenoke).
+
+O QUE ESTA TRADUÇÃO INCLUI:
+- Todos os diálogos do jogo (com revisão de gênero e nomes em PT-BR)
+- Todas as perguntas e alternativas de escolha
+- Avisos de sistema, legendas dos vídeos de Okinawa
+- Menus principais em português (Selecionar Modo, Opções, Salvar/Carregar,
+  Menu do Sistema e Caixas de Sim/Não/OK)
+
+--------------------------------------------------------------------
+COMO INSTALAR (1 CLIQUE):
+--------------------------------------------------------------------
+1. Extraia TODO o conteúdo desta pasta para qualquer lugar do seu PC
+   (mantenha a pasta "windata" junto do arquivo .bat).
+2. Dê dois cliques em:
+   Instalar_Traducao_PTBR.bat
+3. O instalador encontra o jogo na Steam automaticamente.
+   (Se estiver em outra pasta, abrirá uma janela para você escolher a pasta
+   principal do jogo.)
+4. Abra o jogo normalmente e certifique-se de que o idioma está em "English"
+   (a tradução substitui o slot de inglês pelo português).
+
+--------------------------------------------------------------------
+COMO DESINSTALAR / RESTAURAR ORIGINAL:
+--------------------------------------------------------------------
+- Dê dois cliques em Desinstalar_Traducao_PTBR.bat (o instalador cria um
+  backup automático dos arquivos originais na pasta "winbackup_ptbr"), OU
+- Na Steam: clique com o botão direito no jogo > Propriedades > Arquivos
+  Instalados > Verificar integridade dos arquivos.
