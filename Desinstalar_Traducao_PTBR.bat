@@ -4,13 +4,13 @@ title Desinstalador da Traducao PT-BR - Five Memories Spent With You
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$ErrorActionPreference = 'Stop';" ^
   "$here = '%~dp0'.TrimEnd('\');" ^
-  "$candidates = @($here, (Split-Path $here -Parent));" ^
+  "$candidates = @($here, (Split-Path $here -Parent), 'C:\Program Files (x86)\Steam\steamapps\common\goto02');" ^
   "$steamPath = (Get-ItemProperty -Path 'HKCU:\Software\Valve\Steam' -ErrorAction SilentlyContinue).SteamPath;" ^
   "if ($steamPath) {" ^
   "  $libs = @($steamPath);" ^
   "  $vdf = Join-Path $steamPath 'steamapps\libraryfolders.vdf';" ^
   "  if (Test-Path $vdf) {" ^
-  "    Select-String -Path $vdf -Pattern '\"path\"\s+\"([^\"]+)\"' -AllMatches | ForEach-Object { $_.Matches | ForEach-Object { $libs += ($_.Groups[1].Value -replace '\\\\','\') } };" ^
+  "    Select-String -Path $vdf -Pattern '\x22path\x22\s+\x22([^\x22]+)\x22' -AllMatches | ForEach-Object { $_.Matches | ForEach-Object { $libs += ($_.Groups[1].Value -replace '\\\\','\') } };" ^
   "  };" ^
   "  foreach ($lib in ($libs | Select-Object -Unique)) {" ^
   "    $candidates += (Join-Path $lib 'steamapps\common\goto02');" ^
